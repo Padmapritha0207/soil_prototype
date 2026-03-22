@@ -198,7 +198,7 @@ function getFertilizer(nutrient) {
     return { natural: "General organic fertilizer", artificial: "NPK fertilizer" };
 }
 
-const https = require('https');
+
 
 // AI Chat Endpoint (Robust Local Analytical Context Engine)
 app.post("/ai-chat", (req, res) => {
