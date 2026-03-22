@@ -1,0 +1,17 @@
+{
+  "Rice": {
+    "nitrogen": { "min": 40, "max": 60 },
+    "phosphorus": { "min": 30, "max": 50 },
+    "potassium": { "min": 30, "max": 50 }
+  },
+  "Wheat": {
+    "nitrogen": { "min": 45, "max": 65 },
+    "phosphorus": { "min": 20, "max": 40 },
+    "potassium": { "min": 25, "max": 45 }
+  },
+  "Maize": {
+    "nitrogen": { "min": 50, "max": 70 },
+    "phosphorus": { "min": 25, "max": 45 },
+    "potassium": { "min": 30, "max": 50 }
+  }
+}

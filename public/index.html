@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriTech - Soil & Crop Intelligence</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header class="navbar">
+    <div class="logo">
+      <span class="icon">🌱</span>
+      <span class="brand">AgriTech Intelligence</span>
+    </div>
+    <div class="nav-controls">
+      <button id="themeToggle" class="btn-icon" aria-label="Toggle Dark Mode">🌙</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="container" id="reportContainer">
+    
+    <!-- HEADER SECTION -->
+    <section class="hero-section">
+      <h1>Smart Soil & Crop Analysis</h1>
+      <p>Real-time NPK monitoring and AI-driven crop recommendations to maximize your yield.</p>
+      
+      <!-- WEATHER WIDGET -->
+      <div id="weatherWidget" class="weather-widget">
+        <span class="weather-icon">🌤️</span>
+        <span id="weatherText">Fetching local weather context...</span>
+      </div>
+
+      <div class="action-buttons">
+        <button class="btn btn-primary" onclick="getSoilData()">
+           📡 Analyze Soil Data
+        </button>
+        <button class="btn btn-secondary" onclick="suggestCrops()">
+           🌾 Get Crop Suggestions
+        </button>
+      </div>
+    </section>
+
+    <!-- FIELD SELECTOR -->
+    <section class="field-selector-section">
+      <h3 class="subsection-title">Select Monitoring Zone</h3>
+      <div class="field-tabs">
+        <button class="tab-btn active" onclick="selectField('Field A')">📍 Field A (North)</button>
+        <button class="tab-btn" onclick="selectField('Field B')">📍 Field B (South)</button>
+        <button class="tab-btn" onclick="selectField('Field C')">📍 Field C (East)</button>
+      </div>
+    </section>
+
+    <!-- SOIL DASHBOARD -->
+    <section class="dashboard-section">
+      <h2 class="section-title">Current N-P-K Readings</h2>
+      <div class="dashboard" id="gauges-container" style="display: none;">
+        
+        <div class="gauge-card">
+          <div class="card-header">Nitrogen (N)</div>
+          <canvas id="nitrogenGauge"></canvas>
+          <div class="reading"><h3 id="n-val">--%</h3></div>
+        </div>
+
+        <div class="gauge-card">
+          <div class="card-header">Phosphorus (P)</div>
+          <canvas id="phosphorusGauge"></canvas>
+          <div class="reading"><h3 id="p-val">--%</h3></div>
+        </div>
+
+        <div class="gauge-card">
+          <div class="card-header">Potassium (K)</div>
+          <canvas id="potassiumGauge"></canvas>
+          <div class="reading"><h3 id="k-val">--%</h3></div>
+        </div>
+
+      </div>
+
+      <!-- HISTORICAL TREND CHART -->
+      <div class="chart-container" id="chartContainer" style="display: none; margin-top: 40px;">
+        <h3 class="subsection-title">NPK Historical Trend</h3>
+        <canvas id="historyChart"></canvas>
+      </div>
+    </section>
+
+    <!-- CROP SUGGESTIONS & COMPARISON -->
+    <section class="intelligence-section">
+      <div class="grid-2">
+        
+        <div class="card panel">
+          <h2 class="panel-title">Top Crop Suggestions</h2>
+          <ul id="crops" class="crop-list">
+             <li class="empty-state">Click "Get Crop Suggestions" to view analysis.</li>
+          </ul>
+        </div>
+
+        <div class="card panel">
+          <h2 class="panel-title">Detailed Crop Comparison</h2>
+          <div class="compare-controls">
+            <select id="cropInput" class="custom-select">
+               <option value="" disabled selected>Select a crop...</option>
+            </select>
+            <button id="compareBtn" class="btn btn-outline" onclick="compareCrop()" disabled>Compare</button>
+          </div>
+          <div id="comparisonResult" class="comparison-result">
+            <div class="empty-state">Select a crop to view detailed nutrient requirements.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- AI ASSISTANT WIDGET -->
+  <div class="ai-assistant-wrapper">
+    <div class="ai-chat-window" id="aiChatWindow" style="display: none;">
+      <div class="ai-chat-header">
+        <span>🤖 AgriTech AI Guide</span>
+        <button class="close-chat-btn" onclick="toggleAIChat()">✖</button>
+      </div>
+      <div class="ai-chat-messages" id="aiChatMessages">
+        <div class="message ai-msg">Hello! I am your farming assistant. Ask me anything about your soil's health, crop constraints, or weather!</div>
+      </div>
+      <div class="ai-chat-input">
+        <input type="text" id="aiChatInput" placeholder="Ask about nitrogen levels..." onkeypress="handleChatKeyPress(event)">
+        <button onclick="sendChatMessage()">Send</button>
+      </div>
+    </div>
+    <button class="ai-floating-btn" onclick="toggleAIChat()" title="Ask AI Assistant">💬</button>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gauge.js/1.3.7/gauge.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <script src="script.js"></script>
+</body>
+</html>
